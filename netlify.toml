@@ -1,0 +1,12 @@
+[build]
+  command = "python3 -m pip install --upgrade pip && python3 -m pip install -r requirements.txt && python3 -m pygbag --build pixel_triangle_web.py"
+  publish = "build/web"
+
+[build.environment]
+  PYTHON_VERSION = "3.11"
+  PIP_DISABLE_PIP_VERSION_CHECK = "1"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
